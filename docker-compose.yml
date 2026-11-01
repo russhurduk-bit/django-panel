@@ -6,7 +6,7 @@ services:
     environment:
       POSTGRES_DB: panel
       POSTGRES_USER: panel
-      POSTGRES_PASSWORD: ${DB_PASSWORD:-panelpass}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
